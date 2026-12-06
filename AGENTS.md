@@ -58,6 +58,9 @@ grep -rn 'replace.*=>/' go.mod datastartest/go.mod static/go.mod  # must find no
 
 `GOEXPERIMENT=jsonv2` is a no-op under the 1.27 toolchain — do not re-add it. Do **not** pass `--enforce-samber-oops` to erraudit (libraries classify via go-error-family only, never samber/oops).
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## Dependencies
 
 - `github.com/larsartmann/go-sse` — SSE transport (Stream, Broadcaster, EventStore, Replay)
